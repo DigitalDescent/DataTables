@@ -1,0 +1,16 @@
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D.DataTables.GeneratedMSBuildEditorConfig.editorconfig
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D.DataTables.AssemblyInfoInputs.cache
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D.DataTables.AssemblyInfo.cs
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D.DataTables.csproj.CoreCompileInputs.cache
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D.DataTables.csproj.AssemblyReference.cache
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\bin\Debug\net10.0\Panda3D.DataTables.deps.json
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\bin\Debug\net10.0\Panda3D.DataTables.dll
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\bin\Debug\net10.0\Panda3D.DataTables.pdb
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D.DataTables.dll
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\refint\Panda3D.DataTables.dll
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D.DataTables.pdb
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\ref\Panda3D.DataTables.dll
+F:\Panda3D.DataTables\Source\Panda3D.DataTables\obj\Debug\net10.0\Panda3D..064D1488.Up2Date
+F:\NexusForge\artifacts\loader-build-c86e4905\Panda3D.DataTables.deps.json
+F:\NexusForge\artifacts\loader-build-c86e4905\Panda3D.DataTables.dll
+F:\NexusForge\artifacts\loader-build-c86e4905\Panda3D.DataTables.pdb

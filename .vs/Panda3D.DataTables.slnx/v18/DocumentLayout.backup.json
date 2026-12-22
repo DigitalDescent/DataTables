@@ -1,0 +1,106 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\Panda3D.DataTables\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|f:\\panda3d.datatables\\source\\panda3d.datatables\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|solutionrelative:source\\panda3d.datatables\\extensions\\servicecollectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|f:\\panda3d.datatables\\source\\panda3d.datatables\\datatable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|solutionrelative:source\\panda3d.datatables\\datatable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|f:\\panda3d.datatables\\source\\panda3d.datatables\\abstractions\\idatatable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|solutionrelative:source\\panda3d.datatables\\abstractions\\idatatable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|f:\\panda3d.datatables\\source\\panda3d.datatables\\attributes\\datatablecolumnattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0DA19E4-382C-4DC6-AE88-915D0D4FA893}|Source\\Panda3D.DataTables\\Panda3D.DataTables.csproj|solutionrelative:source\\panda3d.datatables\\attributes\\datatablecolumnattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:339925002:0:{66ccb258-66db-43d5-b3af-beeba42f32ec}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ServiceCollectionExtensions.cs",
+              "DocumentMoniker": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\Extensions\\ServiceCollectionExtensions.cs",
+              "RelativeDocumentMoniker": "Source\\Panda3D.DataTables\\Extensions\\ServiceCollectionExtensions.cs",
+              "ToolTip": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\Extensions\\ServiceCollectionExtensions.cs",
+              "RelativeToolTip": "Source\\Panda3D.DataTables\\Extensions\\ServiceCollectionExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T16:27:59.711Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DataTableColumnAttribute.cs",
+              "DocumentMoniker": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\Attributes\\DataTableColumnAttribute.cs",
+              "RelativeDocumentMoniker": "Source\\Panda3D.DataTables\\Attributes\\DataTableColumnAttribute.cs",
+              "ToolTip": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\Attributes\\DataTableColumnAttribute.cs",
+              "RelativeToolTip": "Source\\Panda3D.DataTables\\Attributes\\DataTableColumnAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T16:26:41.112Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DataTable.cs",
+              "DocumentMoniker": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\DataTable.cs",
+              "RelativeDocumentMoniker": "Source\\Panda3D.DataTables\\DataTable.cs",
+              "ToolTip": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\DataTable.cs",
+              "RelativeToolTip": "Source\\Panda3D.DataTables\\DataTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T16:27:03.059Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IDataTable.cs",
+              "DocumentMoniker": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\Abstractions\\IDataTable.cs",
+              "RelativeDocumentMoniker": "Source\\Panda3D.DataTables\\Abstractions\\IDataTable.cs",
+              "ToolTip": "F:\\Panda3D.DataTables\\Source\\Panda3D.DataTables\\Abstractions\\IDataTable.cs",
+              "RelativeToolTip": "Source\\Panda3D.DataTables\\Abstractions\\IDataTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T16:27:20.44Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
