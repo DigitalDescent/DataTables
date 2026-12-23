@@ -8,7 +8,7 @@
   <strong>An open source cross engine way of talking about asset database tables</strong>
 </p>
 
-Digital Descent Data Tables provides a format-independent way to load, query, edit, and write typed data tables. Built-in formats include DTBL, JSON, and BSON; applications can also register their own formats.
+Digital Descent Data Tables provides a format-independent way to load, query, edit, and write typed data tables using data transfer models.
 
 ## Getting started
 
