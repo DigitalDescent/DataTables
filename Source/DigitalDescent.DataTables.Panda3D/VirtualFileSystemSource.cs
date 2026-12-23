@@ -16,7 +16,7 @@ internal sealed class VirtualFileSystemSource(VirtualFileSystem vfs) : IDataTabl
     {
         lock (_lock)
         {
-            using var filename = Filename.BinaryFilename(path);
+            using var filename = Filename.FromOsSpecific(path);
             using var file = vfs.GetFile(filename);
 
             if (file is null || !file.IsRegularFile())
