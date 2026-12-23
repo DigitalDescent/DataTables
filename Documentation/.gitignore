@@ -1,0 +1,9 @@
+# DocFX build output and temporary folders
+**/_site/
+**/obj/
+**/DROP/
+**/TEMP/
+
+# Auto-generated API metadata (regenerated during build)
+**/api/*.yml
+**/api/.manifest

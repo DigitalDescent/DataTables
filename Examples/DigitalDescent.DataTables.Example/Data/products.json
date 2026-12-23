@@ -1,0 +1,10 @@
+{
+  "columns": [
+    { "name": "ID", "type": "uint32", "values": [1, 2] },
+    { "name": "DisplayName", "type": "string", "values": ["Health potion", "Mana potion"] },
+    { "name": "Price", "type": "single", "values": ["12.5", "18.75"] },
+    { "name": "Available", "type": "boolean", "values": [true, false] },
+    { "name": "Tag0", "type": "uint32", "values": [10, 10] },
+    { "name": "Tag1", "type": "uint32", "values": [20, 30] }
+  ]
+}
