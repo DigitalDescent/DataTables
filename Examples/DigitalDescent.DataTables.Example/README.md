@@ -10,7 +10,7 @@ Alternatively, select this project as the startup project in Visual Studio and r
 
 The console application:
 
-1. Registers JSON, BSON, and DTBL support with DI, plus a file-backed source.
+1. Registers JSON, BSON, and TBL support with DI, plus a file-backed source.
 2. Lazily loads the bundled `Data\products.json` as `IDataTable<Product>`.
 3. Looks up a product by ID and edits its price and array values.
 4. Writes the edited table to DTBL, converts DTBL to BSON, then BSON to JSON.

@@ -1,17 +1,17 @@
 using DigitalDescent.DataTables.Abstractions;
 
-namespace DigitalDescent.DataTables.Formats.Dtbl;
+namespace DigitalDescent.DataTables.Formats.Tbl;
 
 /// <summary>
 /// DTBL file implemetnation of the <see cref="IDataTableReader"/> interface.
 /// </summary>
-internal sealed class DtblDataTableReader : IDataTableReader
+internal sealed class TtblDataTableReader : IDataTableReader
 {
     /// <inheritdoc cref="IDataTableReader.Read(byte[])"/>
     public IReadOnlyDictionary<string, Array> Read(byte[] bytes)
     {
         ArgumentNullException.ThrowIfNull(bytes);
-        var table = new DtblTableData(bytes);
+        var table = new TtblTableData(bytes);
         if (table.Columns.Length == 0 && table.Count != 0)
             throw new InvalidDataException("A column dictionary cannot represent rows without columns.");
 

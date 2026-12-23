@@ -1,7 +1,7 @@
 using DigitalDescent.DataTables.Abstractions;
 using DigitalDescent.DataTables.Example;
 using DigitalDescent.DataTables.Extensions;
-using DigitalDescent.DataTables.Formats.Dtbl;
+using DigitalDescent.DataTables.Formats.Tbl;
 using DigitalDescent.DataTables.Formats.Newtonsoft;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,17 +18,17 @@ Product selected = table.GetEntry(1) ?? throw new InvalidDataException("Sample p
 selected.Price = 15.5f;
 selected.Tags[1] = 99;
 
-string dtblPath = Path.Combine(outputDirectory, "products.dtbl");
-File.WriteAllBytes(dtblPath, table.Write(dtblPath));
+string tblPath = Path.Combine(outputDirectory, "products.tbl");
+File.WriteAllBytes(tblPath, table.Write(tblPath));
 
 var converter = provider.GetRequiredService<IDataTableConverter>();
 string bsonPath = Path.Combine(outputDirectory, "products.bson");
-File.WriteAllBytes(bsonPath, converter.Convert(dtblPath, bsonPath));
+File.WriteAllBytes(bsonPath, converter.Convert(tblPath, bsonPath));
 
 string jsonPath = Path.Combine(outputDirectory, "products.json");
 File.WriteAllBytes(jsonPath, converter.Convert(File.ReadAllBytes(bsonPath), bsonPath, jsonPath));
 
-foreach (string path in new[] { dtblPath, bsonPath, jsonPath })
+foreach (string path in new[] { tblPath, bsonPath, jsonPath })
 {
     using var reloadedProvider = CreateProvider(path);
     var reloaded = reloadedProvider.GetRequiredService<IDataTable<Product>>();
@@ -55,7 +55,7 @@ static ServiceProvider CreateProvider(string tablePath)
     services.AddDataTables()
         .AddJsonSupport()
         .AddBsonSupport()
-        .AddDtblSupport()
+        .AddTblSupport()
         .AddSource<FileDataTableSource>()
         .AddTable<Product>(tablePath);
 

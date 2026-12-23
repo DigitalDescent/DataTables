@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Text;
 using DigitalDescent.DataTables.Abstractions;
 using DigitalDescent.DataTables.Abstractions.Attributes;
-using DigitalDescent.DataTables.Formats.Dtbl;
+using DigitalDescent.DataTables.Formats.Tbl;
 using DigitalDescent.DataTables.Formats.Newtonsoft;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Bson;
@@ -83,8 +83,8 @@ public sealed class JsonBsonTests
         }]);
         byte[] encoded = table.Write(Writer(bson));
         var reloaded = new DataTable<Record>(new Source(encoded), Reader(bson), "input");
-        byte[] dtbl = reloaded.Write(new DtblDataTableWriter());
-        byte[] converted = Writer(!bson).Write(new DtblDataTableReader().Read(dtbl));
+        byte[] dtbl = reloaded.Write(new TblDataTableWriter());
+        byte[] converted = Writer(!bson).Write(new TtblDataTableReader().Read(dtbl));
         var final = new DataTable<Record>(new Source(converted), Reader(!bson), "output");
 
         using (Assert.EnterMultipleScope())

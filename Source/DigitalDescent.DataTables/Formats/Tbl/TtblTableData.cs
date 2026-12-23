@@ -1,12 +1,12 @@
 using System.Buffers.Binary;
 using System.Text;
 
-namespace DigitalDescent.DataTables.Formats.Dtbl;
+namespace DigitalDescent.DataTables.Formats.Tbl;
 
 /// <summary>
 /// Validates and reads DTBL version 0 binary data.
 /// </summary>
-internal sealed class DtblTableData
+internal sealed class TtblTableData
 {
     internal const int HeaderSize = 96;
     internal const int ColumnSize = 24;
@@ -15,10 +15,10 @@ internal sealed class DtblTableData
     private readonly int _recordSize;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="DtblTableData"/> class.
+    /// Initializes a new instance of the <see cref="TtblTableData"/> class.
     /// </summary>
     /// <param name="bytes">The encoded DTBL data.</param>
-    public DtblTableData(byte[] bytes)
+    public TtblTableData(byte[] bytes)
     {
         _bytes = bytes;
         if (UInt32(0) != 0x4454424c || UInt32(4) != 0)

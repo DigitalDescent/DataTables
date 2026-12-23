@@ -1,6 +1,6 @@
 using DigitalDescent.DataTables.Abstractions;
 using DigitalDescent.DataTables.Extensions;
-using DigitalDescent.DataTables.Formats.Dtbl;
+using DigitalDescent.DataTables.Formats.Tbl;
 using DigitalDescent.DataTables.Formats.Newtonsoft;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -57,7 +57,7 @@ public sealed class FormatRegistrationTests
         var source = new TestSource(input);
         var services = new ServiceCollection();
         services.AddSingleton<IDataTableSource>(source);
-        services.AddDataTables().AddDtblSupport().AddJsonSupport().AddTable<Record>("table.dtbl");
+        services.AddDataTables().AddTblSupport().AddJsonSupport().AddTable<Record>("table.dtbl");
         using var provider = services.BuildServiceProvider();
 
         var table = provider.GetRequiredService<IDataTable<Record>>();
@@ -110,7 +110,7 @@ public sealed class FormatRegistrationTests
 
     private static DataTableBuilder RegisterFormat(IServiceCollection services, string format) => format switch
     {
-        "dtbl" => services.AddDataTables().AddDtblSupport(),
+        "dtbl" => services.AddDataTables().AddTblSupport(),
         "json" => services.AddDataTables().AddJsonSupport(),
         "bson" => services.AddDataTables().AddBsonSupport(),
         _ => throw new ArgumentOutOfRangeException(nameof(format)),

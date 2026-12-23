@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using DigitalDescent.DataTables.Abstractions;
 using DigitalDescent.DataTables.Extensions;
-using DigitalDescent.DataTables.Formats.Dtbl;
+using DigitalDescent.DataTables.Formats.Tbl;
 using DigitalDescent.DataTables.Formats.Newtonsoft;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,7 +15,7 @@ public sealed class DataTableBuilderTests
     public void AllBuiltInPairsAreSelectedFromFileExtensions()
     {
         var services = new ServiceCollection();
-        services.AddDataTables().AddJsonSupport().AddDtblSupport().AddBsonSupport();
+        services.AddDataTables().AddJsonSupport().AddTblSupport().AddBsonSupport();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true });
         var converter = provider.GetRequiredService<IDataTableConverter>();
         string[] extensions = ["json", "dtbl", "bson"];
@@ -70,7 +70,7 @@ public sealed class DataTableBuilderTests
     {
         var services = new ServiceCollection();
         services.AddSingleton<SourceData>();
-        services.AddDataTables().AddJsonSupport().AddDtblSupport().AddSource<BuilderSource>().AddTable<Record>("application.JSON");
+        services.AddDataTables().AddJsonSupport().AddTblSupport().AddSource<BuilderSource>().AddTable<Record>("application.JSON");
         using var provider = services.BuildServiceProvider();
         var data = provider.GetRequiredService<SourceData>();
         data.Bytes = provider.GetRequiredKeyedService<IDataTableWriter>("json").Write(

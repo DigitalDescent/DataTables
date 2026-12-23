@@ -1,12 +1,12 @@
 using DigitalDescent.DataTables.Abstractions;
 using System.Text;
 
-namespace DigitalDescent.DataTables.Formats.Dtbl;
+namespace DigitalDescent.DataTables.Formats.Tbl;
 
 /// <summary>
 /// DTB file implemenation of the <see cref="IDataTableWriter"/> interface.
 /// </summary>
-internal sealed class DtblDataTableWriter : IDataTableWriter
+internal sealed class TblDataTableWriter : IDataTableWriter
 {
     /// <inheritdoc cref="IDataTableWriter.Write(IReadOnlyDictionary{string, Array})"/>
     public byte[] Write(IReadOnlyDictionary<string, Array> fields)
@@ -46,7 +46,7 @@ internal sealed class DtblDataTableWriter : IDataTableWriter
 
         using var stream = new MemoryStream();
         using var writer = new BinaryWriter(stream, Encoding.Unicode, leaveOpen: true);
-        int namesOffset = checked(DtblTableData.HeaderSize + (columns.Count * DtblTableData.ColumnSize) + (columns.Count % 2 == 1 ? 8 : 0));
+        int namesOffset = checked(TtblTableData.HeaderSize + (columns.Count * TtblTableData.ColumnSize) + (columns.Count % 2 == 1 ? 8 : 0));
 
         stream.SetLength(namesOffset);
         stream.Position = namesOffset;
@@ -58,7 +58,7 @@ internal sealed class DtblDataTableWriter : IDataTableWriter
             WriteString(writer, column.Name);
             long end = stream.Position;
 
-            stream.Position = DtblTableData.HeaderSize + (index * (long)DtblTableData.ColumnSize);
+            stream.Position = TtblTableData.HeaderSize + (index * (long)TtblTableData.ColumnSize);
             writer.Write(checked((uint)column.Name.Length + 1));
             writer.Write(0u);
             writer.Write(checked((ulong)(nameOffset - namesOffset)));
@@ -92,7 +92,7 @@ internal sealed class DtblDataTableWriter : IDataTableWriter
         writer.Write(0ul);
         writer.Write((ulong)count);
         writer.Write(checked((ulong)(stringsOffset - recordsOffset)));
-        writer.Write((ulong)(recordsOffset - DtblTableData.HeaderSize));
+        writer.Write((ulong)(recordsOffset - TtblTableData.HeaderSize));
 
         return stream.ToArray();
     }

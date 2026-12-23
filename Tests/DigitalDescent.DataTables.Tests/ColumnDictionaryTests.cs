@@ -1,6 +1,6 @@
 using DigitalDescent.DataTables.Abstractions;
 using DigitalDescent.DataTables.Abstractions.Attributes;
-using DigitalDescent.DataTables.Formats.Dtbl;
+using DigitalDescent.DataTables.Formats.Tbl;
 
 namespace DigitalDescent.DataTables.Tests;
 
@@ -19,7 +19,7 @@ public sealed class ColumnDictionaryTests
             ["Text"] = new[] { "wide \u03a9 \ud83d\ude80", "" },
         };
 
-        var result = new DtblDataTableReader().Read(new DtblDataTableWriter().Write(fields));
+        var result = new TtblDataTableReader().Read(new TblDataTableWriter().Write(fields));
 
         using (Assert.EnterMultipleScope())
         {
@@ -41,7 +41,7 @@ public sealed class ColumnDictionaryTests
             ["Text"] = Array.Empty<string>(),
         };
 
-        var result = new DtblDataTableReader().Read(new DtblDataTableWriter().Write(fields));
+        var result = new TtblDataTableReader().Read(new TblDataTableWriter().Write(fields));
 
         using (Assert.EnterMultipleScope())
         {
@@ -119,8 +119,8 @@ public sealed class ColumnDictionaryTests
         });
         var table = new DataTable<Record>(new TestSource(), input, "other-format");
 
-        byte[] dtbl = table.Write(new DtblDataTableWriter());
-        var reloaded = new DataTable<Record>(new TestSource(dtbl), new DtblDataTableReader(), "dtbl");
+        byte[] dtbl = table.Write(new TblDataTableWriter());
+        var reloaded = new DataTable<Record>(new TestSource(dtbl), new TtblDataTableReader(), "dtbl");
 
         using (Assert.EnterMultipleScope())
         {
@@ -134,11 +134,11 @@ public sealed class ColumnDictionaryTests
     [Test]
     public void ColumnsCanPassDirectlyFromReaderToWriterWithoutAModel()
     {
-        var writer = new DtblDataTableWriter();
+        var writer = new TblDataTableWriter();
         byte[] dtbl = writer.Write(new Dictionary<string, Array> { ["ArbitraryName"] = new uint[] { 3, 5 } });
         var otherWriter = new TestWriter();
 
-        otherWriter.Write(new DtblDataTableReader().Read(dtbl));
+        otherWriter.Write(new TtblDataTableReader().Read(dtbl));
 
         Assert.That(otherWriter.Fields!["ArbitraryName"], Is.EqualTo(new uint[] { 3, 5 }));
     }
@@ -148,8 +148,8 @@ public sealed class ColumnDictionaryTests
     {
         var table = new DataTable<WideRecord>([new WideRecord { ID = ulong.MaxValue }]);
 
-        var reloaded = new DataTable<WideRecord>(new TestSource(table.Write(new DtblDataTableWriter())),
-            new DtblDataTableReader(), "dtbl");
+        var reloaded = new DataTable<WideRecord>(new TestSource(table.Write(new TblDataTableWriter())),
+            new TtblDataTableReader(), "dtbl");
 
         Assert.That(reloaded.GetEntry(ulong.MaxValue)?.ID, Is.EqualTo(ulong.MaxValue));
     }
@@ -167,13 +167,13 @@ public sealed class ColumnDictionaryTests
     {
         var table = new DataTable<Record>([new Record { ID = 7, Values = [1] }]);
 
-        Assert.Throws<InvalidDataException>(() => table.Write(new DtblDataTableWriter()));
+        Assert.Throws<InvalidDataException>(() => table.Write(new TblDataTableWriter()));
     }
 
     [TestCaseSource(nameof(InvalidColumns))]
     public void WriterRejectsInvalidColumnDictionaries(IReadOnlyDictionary<string, Array> fields)
     {
-        Assert.Throws<InvalidDataException>(() => new DtblDataTableWriter().Write(fields));
+        Assert.Throws<InvalidDataException>(() => new TblDataTableWriter().Write(fields));
     }
 
     private static IEnumerable<TestCaseData> InvalidColumns()
