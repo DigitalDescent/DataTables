@@ -1,0 +1,93 @@
+name: Publish/Test Packages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determine package version
+        id: version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [[ "$REF_TYPE" == "tag" ]]; then
+            if [[ ! "$REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "Tag must be a version such as v1.2.3 or v1.2.3-rc.1" >&2
+              exit 1
+            fi
+            version="${REF_NAME#v}"
+          else
+            version="0.1.0-ci.${RUN_NUMBER}"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Restore
+        run: dotnet restore DigitalDescent.DataTables.slnx
+
+      - name: Build
+        run: dotnet build DigitalDescent.DataTables.slnx --configuration Release --no-restore -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Test
+        run: dotnet test DigitalDescent.DataTables.slnx --configuration Release --no-build --no-restore -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Pack
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          for project in DigitalDescent.DataTables.Abstractions DigitalDescent.DataTables DigitalDescent.DataTables.Panda3D; do
+            dotnet pack "Source/$project/$project.csproj" --configuration Release --no-build --no-restore -p:Version="$VERSION" --output "$GITHUB_WORKSPACE/artifacts/packages"
+          done
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/packages
+
+      - name: Publish to NuGet.org
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ -z "$NUGET_API_KEY" ]]; then
+            echo "NUGET_API_KEY secret is required to publish packages." >&2
+            exit 1
+          fi
+          version="${REF_NAME#v}"
+          for package in DigitalDescent.DataTables.Abstractions DigitalDescent.DataTables DigitalDescent.DataTables.Panda3D; do
+            dotnet nuget push "artifacts/packages/$package.$version.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+          done

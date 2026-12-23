@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+		<Authors>Digital Descent</Authors>
+		<Copyright>Copyright (c) 2026 Digital Descent</Copyright>
+		<PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
+		<PackageProjectUrl>https://github.com/DigitalDescent/DataTables</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/DigitalDescent/DataTables</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageTags>datatable;dtbl;json;bson</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>package-icon.png</PackageIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\" />
+		<None Include="$(MSBuildThisFileDirectory)..\.github\package-icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>
+</Project>

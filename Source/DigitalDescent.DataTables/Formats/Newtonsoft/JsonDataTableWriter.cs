@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 using DigitalDescent.DataTables.Abstractions;
-using DigitalDescent.DataTables.Formats.Newtonsoft;
 using Newtonsoft.Json;
 
 namespace DigitalDescent.DataTables.Formats.Newtonsoft;

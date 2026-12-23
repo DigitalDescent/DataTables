@@ -78,15 +78,6 @@ The byte-array overload does not read or write files. Both conversion overloads 
 
 Register custom `IDataTableReader` and `IDataTableWriter` implementations with `AddFormat<TReader, TWriter>("extension")`. Readers and writers exchange field dictionaries, so formats can be combined independently.
 
-## Example and development
-
-Run the [example project](Examples/DigitalDescent.DataTables.Example/README.md) to load JSON, edit a record, and convert between DTBL, BSON, and JSON:
-
-```powershell
-dotnet run --project .\Examples\DigitalDescent.DataTables.Example\DigitalDescent.DataTables.Example.csproj
-```
-
-Build and test the solution with `dotnet build` and `dotnet test` from the repository root.
 
 ## Copyright and license
 

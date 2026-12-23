@@ -3,11 +3,18 @@
     <Project Path="Examples/DigitalDescent.DataTables.Example/DigitalDescent.DataTables.Example.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path=".github/package-icon.png" />
     <File Path=".gitignore" />
+    <File Path="README.md" />
+    <File Path="LICENSE" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="Tests/DigitalDescent.DataTables.Panda3D.Tests/DigitalDescent.DataTables.Panda3D.Tests.csproj" Id="284417ed-fefe-4a87-a6cc-589510a59495" />
     <Project Path="Tests/DigitalDescent.DataTables.Tests/DigitalDescent.DataTables.Tests.csproj" Id="72a6bf76-1bd1-466e-828b-33e498a736d1" />
+  </Folder>
+  <Folder Name="/Workflows/">
+    <File Path=".github/workflows/documentation.yml" />
+    <File Path=".github/workflows/dotnet.yml" />
   </Folder>
   <Project Path="Source/DigitalDescent.DataTables.Abstractions/DigitalDescent.DataTables.Abstractions.csproj" Id="551f108b-3c8f-49ad-be27-b469bcc6927b" />
   <Project Path="Source/DigitalDescent.DataTables.Panda3D/DigitalDescent.DataTables.Panda3D.csproj" Id="5aeee77e-43ff-402a-bbfb-43460d4bf1c6" />

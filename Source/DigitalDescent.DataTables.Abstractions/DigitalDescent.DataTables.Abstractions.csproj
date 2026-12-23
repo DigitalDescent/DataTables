@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Description>Abstractions and attributes for Digital Descent data tables.</Description>
   </PropertyGroup>
 
 </Project>

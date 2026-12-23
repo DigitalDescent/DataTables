@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Description>Format independent data tables with multiple different file formats.</Description>
   </PropertyGroup>
 
   <ItemGroup>
