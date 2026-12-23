@@ -1,0 +1,456 @@
+/* Digital Descent theme for DocFX modern. Keep these assets self-contained so
+   the same template can be copied to another documentation repository. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+}
+
+/* Shared identity starts with the company palette. Projects can override both
+   these decorative tokens and Bootstrap semantic colors in project.css. */
+:root {
+  --dd-header-height: 90px;
+  --dd-purple: #32165e;
+  --dd-pink: #f018ad;
+  --dd-teal: #31e0be;
+  --dd-heading: "Barlow Condensed", Impact, sans-serif;
+  --bs-body-font-family: Inter, Arial, sans-serif;
+  --bs-border-radius: 0.2rem;
+  --bs-border-radius-lg: 0.25rem;
+}
+
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bs-body-bg: #170929;
+  --bs-body-bg-rgb: 23, 9, 41;
+  --bs-body-color: #eee5f7;
+  --bs-body-color-rgb: 238, 229, 247;
+  --bs-secondary-bg: #25103f;
+  --bs-secondary-bg-rgb: 37, 16, 63;
+  --bs-tertiary-bg: #240e41;
+  --bs-tertiary-bg-rgb: 36, 14, 65;
+  --bs-secondary-color: #c5b5d5;
+  --bs-secondary-color-rgb: 197, 181, 213;
+  --bs-tertiary-color: #b4aabe;
+  --bs-heading-color: #f6f3fa;
+  --bs-border-color: #65427e;
+  --bs-link-color: #5aebcd;
+  --bs-link-color-rgb: 90, 235, 205;
+  --bs-link-hover-color: #ff70d1;
+  --bs-link-hover-color-rgb: 255, 112, 209;
+  --bs-code-color: #ff8bda;
+  --dd-active: #ff70d1;
+  --dd-code-bg: #10091c;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+::selection {
+  background: #ae127e;
+  color: white;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--bs-link-color);
+  outline-offset: 4px;
+}
+
+/* Upstream hardcodes 60px for these offsets. Share the observed header height
+   so neither sidebar controls nor anchor targets can disappear beneath it. */
+body:not([data-search])[data-layout] > main > .toc-offcanvas,
+body:not([data-search])[data-layout] > main > .affix {
+  top: calc(var(--dd-header-height) + 1.6rem);
+  max-height: calc(100dvh - var(--dd-header-height) - 3.2rem);
+}
+
+body > main > .content > article [id] {
+  scroll-margin-top: calc(var(--dd-header-height) + 1.6rem);
+}
+
+body[data-layout] > header {
+  height: auto;
+  flex-shrink: 0;
+  background: var(--dd-header-background, #240e41);
+  border-bottom: 2px solid var(--dd-header-border, #6b258d);
+  color: #f6f3fa;
+}
+
+header .navbar {
+  min-height: 88px;
+  background: var(--dd-header-background, #240e41);
+  --bs-navbar-color: #e4d8ef;
+  --bs-navbar-hover-color: #31e0be;
+  --bs-navbar-active-color: #ff70d1;
+  --bs-navbar-brand-color: #f6f3fa;
+  --bs-navbar-brand-hover-color: #31e0be;
+  --bs-navbar-toggler-border-color: #8e6ea5;
+}
+
+header .navbar-brand img {
+  width: auto;
+  max-width: 160px;
+  height: 36px;
+  object-fit: contain;
+}
+
+header .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  white-space: normal;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+header .nav-link {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+header .btn {
+  color: #f6f3fa;
+}
+
+/* This theme intentionally offers one dark reading surface. Keep repository
+   icon links while hiding the modern template's theme-selection dropdown. */
+header .icons .dropdown {
+  display: none;
+}
+
+header .dropdown-menu {
+  --bs-dropdown-bg: #25103f;
+  --bs-dropdown-color: #f6f3fa;
+  --bs-dropdown-link-color: #f6f3fa;
+  --bs-dropdown-link-hover-color: #31e0be;
+  --bs-dropdown-link-hover-bg: #32165e;
+  --bs-dropdown-link-active-bg: #812377;
+}
+
+header .form-control {
+  color: #f6f3fa;
+  background-color: #170929;
+  border-color: #805b9a;
+}
+
+header .form-control::placeholder {
+  color: #c5b5d5;
+}
+
+article {
+  overflow-wrap: anywhere;
+}
+
+article h1,
+article h2,
+article h3 {
+  font-family: var(--dd-heading);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+article h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.8rem, 4.5vw, 4.6rem);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+
+article h2 {
+  margin-top: 2.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bs-border-color);
+  font-size: 2.25rem;
+}
+
+article h3 {
+  margin-top: 1.8rem;
+  font-size: 1.65rem;
+}
+
+article a:not([class]) {
+  text-underline-offset: 0.2em;
+}
+
+.toc li.active > a,
+.affix a.active {
+  color: var(--dd-active);
+  font-weight: 600;
+}
+
+.toc .nav-link:hover,
+.affix .nav-link:hover {
+  color: var(--bs-link-color);
+}
+
+.form-control:focus {
+  border-color: var(--bs-link-color);
+  box-shadow: 0 0 0 0.2rem #31e0be26;
+}
+
+pre {
+  padding: 1.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-left: 3px solid var(--dd-pink);
+  background: var(--dd-code-bg);
+  overflow-wrap: normal;
+}
+
+pre > code.hljs {
+  background: transparent;
+}
+
+article :not(pre) > code {
+  padding: 0.12em 0.35em;
+  background: var(--bs-secondary-bg);
+  border-radius: 2px;
+}
+
+article .table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: var(--bs-tertiary-bg);
+  --bs-table-border-color: var(--bs-border-color);
+}
+
+article th {
+  background: var(--bs-secondary-bg) !important;
+}
+
+article blockquote {
+  padding: 0.6rem 1.2rem;
+  border-left: 3px solid var(--bs-link-color);
+  background: var(--bs-tertiary-bg);
+}
+
+article .alert {
+  border-radius: 2px;
+  border-left-width: 3px;
+}
+
+/* The landing page borrows the website's radial purple field and geometric
+   portal. Static decoration keeps article pages calm and requires no script. */
+.dd-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2rem, 6vw, 5rem);
+  margin: 1rem 0 3rem;
+  background: var(--dd-hero-background, radial-gradient(ellipse at 80% 25%, #6224af, #39116c 45%, #200c39 90%));
+  border-bottom: 3px solid var(--dd-pink);
+  color: #f6f3fa;
+}
+
+.dd-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 430px;
+  right: -70px;
+  top: 10%;
+  border: 3px solid #fc3dbd;
+  transform: rotate(24deg) skewY(-12deg);
+  box-shadow: 0 0 30px #f018ad55, inset 0 0 60px #b31bb433;
+}
+
+.dd-eyebrow,
+.dd-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.dd-hero .dd-eyebrow {
+  color: #5fffd8;
+  margin-bottom: 2rem;
+}
+
+.dd-hero h1 {
+  max-width: 900px;
+  color: #f6f3fa;
+  font-size: clamp(3.2rem, 6.5vw, 6.5rem);
+  line-height: 0.97;
+}
+
+.dd-hero h1 span {
+  color: #ff70d1;
+}
+
+.dd-intro {
+  max-width: 520px;
+  color: #f0e3fc;
+  margin: 1.8rem 0 2rem;
+}
+
+.dd-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 0.9rem 1.5rem;
+  background: #b80c80;
+  color: white;
+  box-shadow: 5px 5px 0 #812377;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dd-button:hover {
+  background: #930966;
+  color: white;
+}
+
+.dd-section-label {
+  border-top: 2px solid #95358e;
+  padding-top: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--bs-secondary-color);
+}
+
+.dd-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.dd-card {
+  display: block;
+  padding: 2rem;
+  border: 1px solid var(--bs-border-color);
+  border-bottom: 3px solid var(--dd-pink);
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+
+.dd-card h2 {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0;
+  text-transform: uppercase;
+}
+
+.dd-card p {
+  color: var(--bs-secondary-color);
+}
+
+.dd-card .dd-eyebrow,
+.dd-card-link {
+  color: var(--bs-link-color);
+}
+
+.dd-card-link {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dd-card:hover {
+  border-color: var(--bs-link-color);
+  color: var(--bs-heading-color);
+}
+
+body > footer {
+  height: auto;
+  flex-shrink: 0;
+  background: radial-gradient(ellipse at center, #521b99, #2a0c4c);
+  border-top: 3px solid #b62096 !important;
+  color: #e5d0f5 !important;
+  padding-block: 1.8rem;
+  font-size: 12px;
+}
+
+body > footer .flex-fill {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dd-footer-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 767.98px) {
+  header .navbar {
+    min-height: 74px;
+  }
+
+  header .navbar-brand img {
+    height: 30px;
+    max-width: 100px;
+  }
+
+  .dd-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dd-hero::after {
+    opacity: 0.25;
+  }
+}
+
+@media print {
+  .dd-hero,
+  .dd-card,
+  pre,
+  article blockquote {
+    background: white !important;
+    color: black !important;
+    box-shadow: none;
+  }
+
+  .dd-hero h1,
+  .dd-hero h1 span,
+  .dd-hero p {
+    color: black;
+  }
+
+  .dd-hero::after {
+    display: none;
+  }
+}
+
