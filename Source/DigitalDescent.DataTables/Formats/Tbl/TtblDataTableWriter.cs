@@ -111,7 +111,7 @@ internal sealed class TblDataTableWriter : IDataTableWriter
             return 20;
         if (type == typeof(string))
             return 130;
-        throw new NotSupportedException($"Unsupported DTBL field type {type.Name}.");
+        throw new NotSupportedException($"Unsupported TBL field type {type.Name}.");
     }
 
     private static void WriteValue(BinaryWriter writer, uint type, object value, int recordsOffset, ref long stringsOffset)
@@ -133,14 +133,14 @@ internal sealed class TblDataTableWriter : IDataTableWriter
             case 130:
                 string text = (string)value;
                 if (text.Length >= 4096 || text.Contains('\0'))
-                    throw new InvalidDataException("DTBL strings must contain at most 4095 UTF-16 code units and no null characters.");
+                    throw new InvalidDataException("TBL strings must contain at most 4095 UTF-16 code units and no null characters.");
                 writer.Write(checked((ulong)(stringsOffset - recordsOffset)));
                 writer.BaseStream.Position = stringsOffset;
                 WriteString(writer, text);
                 stringsOffset = writer.BaseStream.Position;
                 break;
             default:
-                throw new NotSupportedException($"Unsupported DTBL column type {type}.");
+                throw new NotSupportedException($"Unsupported TBL column type {type}.");
         }
     }
 
