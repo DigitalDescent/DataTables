@@ -1,4 +1,4 @@
-﻿using DigitalDescent.DataTables.Abstractions;
+using DigitalDescent.DataTables.Abstractions;
 
 namespace DigitalDescent.DataTables.Formats.Newtonsoft;
 

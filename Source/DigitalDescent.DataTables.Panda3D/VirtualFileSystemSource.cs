@@ -1,4 +1,4 @@
-﻿using DigitalDescent.DataTables.Abstractions;
+using DigitalDescent.DataTables.Abstractions;
 using Panda3D.Core;
 
 namespace DigitalDescent.DataTables.Panda3D;

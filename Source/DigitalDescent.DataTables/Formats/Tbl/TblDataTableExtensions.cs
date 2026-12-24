@@ -1,4 +1,4 @@
-﻿namespace DigitalDescent.DataTables.Formats.Tbl;
+namespace DigitalDescent.DataTables.Formats.Tbl;
 
 /// <summary>
 /// Static extension methods for working with TBL table files

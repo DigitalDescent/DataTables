@@ -1,4 +1,4 @@
-﻿namespace DigitalDescent.DataTables.Panda3D;
+namespace DigitalDescent.DataTables.Panda3D;
 
 /// <summary>
 /// Static extension methods for <see cref="DataTableBuilder"/>
