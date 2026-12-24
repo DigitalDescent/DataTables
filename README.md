@@ -1,3 +1,5 @@
+![Digital Descent](https://github.com/DigitalDescent/.github/raw/main/profile/assets/digital-descent-logo.png)
+
 # Digital Descent Data Tables
 
 > An open source cross engine way of talking about game database tables

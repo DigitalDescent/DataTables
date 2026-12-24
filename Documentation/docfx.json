@@ -39,8 +39,9 @@
       "templates/digital-descent"
     ],
     "globalMetadata": {
-      "_appName": "DataTables Documentation",
-      "_appTitle": "DataTables Documentation",
+      "_appName": "Data Tables",
+      "_appTitle": "Data Tables",
+      "_appLogoPath": "public/mark.png",
       "_enableSearch": true,
       "pdf": false
     }
