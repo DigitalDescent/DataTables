@@ -1,3 +1,5 @@
+using DigitalDescent.DataTables.Abstractions;
+
 namespace DigitalDescent.DataTables.Formats.Tbl;
 
 /// <summary>
