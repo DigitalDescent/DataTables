@@ -9,11 +9,11 @@ namespace DigitalDescent.DataTables.Tests;
 [TestFixture]
 public sealed class FormatRegistrationTests
 {
-    [TestCase("dtbl", "json")]
-    [TestCase("dtbl", "bson")]
-    [TestCase("json", "dtbl")]
+    [TestCase("tbl", "json")]
+    [TestCase("tbl", "bson")]
+    [TestCase("json", "tbl")]
     [TestCase("json", "bson")]
-    [TestCase("bson", "dtbl")]
+    [TestCase("bson", "tbl")]
     [TestCase("bson", "json")]
     public void ConvertThroughPublicDiInterfacesWithoutConcreteImplementations(string inputFormat, string outputFormat)
     {
@@ -51,13 +51,13 @@ public sealed class FormatRegistrationTests
     [Test]
     public void RegisteredTableUsesSelectedReaderAndCanWriteWithSelectedWriter()
     {
-        using var inputProvider = WriterProvider("dtbl");
-        byte[] input = inputProvider.GetRequiredKeyedService<IDataTableWriter>("dtbl").Write(
+        using var inputProvider = WriterProvider("tbl");
+        byte[] input = inputProvider.GetRequiredKeyedService<IDataTableWriter>("tbl").Write(
             new Dictionary<string, Array> { ["ID"] = new uint[] { 7 }, ["Label"] = new[] { "example" } });
         var source = new TestSource(input);
         var services = new ServiceCollection();
         services.AddSingleton<IDataTableSource>(source);
-        services.AddDataTables().AddTblSupport().AddJsonSupport().AddTable<Record>("table.dtbl");
+        services.AddDataTables().AddTblSupport().AddJsonSupport().AddTable<Record>("table.tbl");
         using var provider = services.BuildServiceProvider();
 
         var table = provider.GetRequiredService<IDataTable<Record>>();
@@ -110,7 +110,7 @@ public sealed class FormatRegistrationTests
 
     private static DataTableBuilder RegisterFormat(IServiceCollection services, string format) => format switch
     {
-        "dtbl" => services.AddDataTables().AddTblSupport(),
+        "tbl" => services.AddDataTables().AddTblSupport(),
         "json" => services.AddDataTables().AddJsonSupport(),
         "bson" => services.AddDataTables().AddBsonSupport(),
         _ => throw new ArgumentOutOfRangeException(nameof(format)),

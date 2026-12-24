@@ -119,8 +119,8 @@ public sealed class ColumnDictionaryTests
         });
         var table = new DataTable<Record>(new TestSource(), input, "other-format");
 
-        byte[] dtbl = table.Write(new TblDataTableWriter());
-        var reloaded = new DataTable<Record>(new TestSource(dtbl), new TtblDataTableReader(), "dtbl");
+        byte[] tbl = table.Write(new TblDataTableWriter());
+        var reloaded = new DataTable<Record>(new TestSource(tbl), new TtblDataTableReader(), "tbl");
 
         using (Assert.EnterMultipleScope())
         {
@@ -135,10 +135,10 @@ public sealed class ColumnDictionaryTests
     public void ColumnsCanPassDirectlyFromReaderToWriterWithoutAModel()
     {
         var writer = new TblDataTableWriter();
-        byte[] dtbl = writer.Write(new Dictionary<string, Array> { ["ArbitraryName"] = new uint[] { 3, 5 } });
+        byte[] tbl = writer.Write(new Dictionary<string, Array> { ["ArbitraryName"] = new uint[] { 3, 5 } });
         var otherWriter = new TestWriter();
 
-        otherWriter.Write(new TtblDataTableReader().Read(dtbl));
+        otherWriter.Write(new TtblDataTableReader().Read(tbl));
 
         Assert.That(otherWriter.Fields!["ArbitraryName"], Is.EqualTo(new uint[] { 3, 5 }));
     }
@@ -149,7 +149,7 @@ public sealed class ColumnDictionaryTests
         var table = new DataTable<WideRecord>([new WideRecord { ID = ulong.MaxValue }]);
 
         var reloaded = new DataTable<WideRecord>(new TestSource(table.Write(new TblDataTableWriter())),
-            new TtblDataTableReader(), "dtbl");
+            new TtblDataTableReader(), "tbl");
 
         Assert.That(reloaded.GetEntry(ulong.MaxValue)?.ID, Is.EqualTo(ulong.MaxValue));
     }

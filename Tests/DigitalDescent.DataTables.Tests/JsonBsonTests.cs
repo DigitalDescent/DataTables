@@ -83,8 +83,8 @@ public sealed class JsonBsonTests
         }]);
         byte[] encoded = table.Write(Writer(bson));
         var reloaded = new DataTable<Record>(new Source(encoded), Reader(bson), "input");
-        byte[] dtbl = reloaded.Write(new TblDataTableWriter());
-        byte[] converted = Writer(!bson).Write(new TtblDataTableReader().Read(dtbl));
+        byte[] tbl = reloaded.Write(new TblDataTableWriter());
+        byte[] converted = Writer(!bson).Write(new TtblDataTableReader().Read(tbl));
         var final = new DataTable<Record>(new Source(converted), Reader(!bson), "output");
 
         using (Assert.EnterMultipleScope())

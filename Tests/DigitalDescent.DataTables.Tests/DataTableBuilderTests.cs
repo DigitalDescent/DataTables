@@ -18,7 +18,7 @@ public sealed class DataTableBuilderTests
         services.AddDataTables().AddJsonSupport().AddTblSupport().AddBsonSupport();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true });
         var converter = provider.GetRequiredService<IDataTableConverter>();
-        string[] extensions = ["json", "dtbl", "bson"];
+        string[] extensions = ["json", "tbl", "bson"];
         var fields = new Dictionary<string, Array> { ["ID"] = new[] { ulong.MaxValue } };
         foreach (string input in extensions)
         {
@@ -79,8 +79,8 @@ public sealed class DataTableBuilderTests
         Assert.That(data.Reads, Is.Zero);
         Assert.That(table.GetEntry(7)?.ID, Is.EqualTo(7));
         table.Entries[0].ID = 8;
-        byte[] output = table.Write("output.DTBL");
-        Assert.That(provider.GetRequiredKeyedService<IDataTableReader>("dtbl").Read(output)["ID"], Is.EqualTo(new uint[] { 8 }));
+        byte[] output = table.Write("output.TBL");
+        Assert.That(provider.GetRequiredKeyedService<IDataTableReader>("tbl").Read(output)["ID"], Is.EqualTo(new uint[] { 8 }));
         Assert.That(data.Reads, Is.EqualTo(1));
         Assert.Throws<InvalidOperationException>(() => table.Write("output.unknown"));
     }

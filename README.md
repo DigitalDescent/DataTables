@@ -23,14 +23,14 @@ Register the formats your application needs, a source for reading bytes, and a t
 ```csharp
 using DigitalDescent.DataTables.Abstractions;
 using DigitalDescent.DataTables.Extensions;
-using DigitalDescent.DataTables.Formats.Dtbl;
+using DigitalDescent.DataTables.Formats.Tbl;
 using DigitalDescent.DataTables.Formats.Newtonsoft;
 using Microsoft.Extensions.DependencyInjection;
 
 var services = new ServiceCollection();
 services.AddDataTables()
     .AddJsonSupport()
-    .AddDtblSupport()
+    .AddTblSupport()
     .AddBsonSupport()
     .AddSource<FileDataTableSource>()
     .AddTable<Product>("products.json");
@@ -45,7 +45,7 @@ Product? selected = table.GetEntry(1);
 if (selected is not null)
     selected.Name = "Updated product";
 
-File.WriteAllBytes("products.dtbl", table.Write("products.dtbl"));
+File.WriteAllBytes("products.tbl", table.Write("products.tbl"));
 
 public sealed class Product
 {
@@ -67,7 +67,7 @@ Tables load lazily. Models use public fields, and the `ID` field is used for loo
 
 ```csharp
 var converter = provider.GetRequiredService<IDataTableConverter>();
-byte[] bson = converter.Convert("products.dtbl", "products.bson");
+byte[] bson = converter.Convert("products.tbl", "products.bson");
 File.WriteAllBytes("products.bson", bson);
 
 byte[] json = converter.Convert(bson, "products.bson", "products.json");

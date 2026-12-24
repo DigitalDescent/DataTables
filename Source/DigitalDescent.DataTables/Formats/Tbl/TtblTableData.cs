@@ -4,7 +4,7 @@ using System.Text;
 namespace DigitalDescent.DataTables.Formats.Tbl;
 
 /// <summary>
-/// Validates and reads DTBL version 0 binary data.
+/// Validates and reads TBL version 0 binary data.
 /// </summary>
 internal sealed class TtblTableData
 {
@@ -17,12 +17,12 @@ internal sealed class TtblTableData
     /// <summary>
     /// Initializes a new instance of the <see cref="TtblTableData"/> class.
     /// </summary>
-    /// <param name="bytes">The encoded DTBL data.</param>
+    /// <param name="bytes">The encoded TBL data.</param>
     public TtblTableData(byte[] bytes)
     {
         _bytes = bytes;
         if (UInt32(0) != 0x4454424c || UInt32(4) != 0)
-            throw new NotSupportedException("Expected DTBL version 0.");
+            throw new NotSupportedException("Expected TBL version 0.");
 
         _recordSize = checked((int)UInt64(24));
         int fieldCount = checked((int)UInt64(32));
@@ -51,7 +51,7 @@ internal sealed class TtblTableData
             {
                 3 or 4 or 11 => 4,
                 20 or 130 => 8,
-                _ => throw new NotSupportedException($"Unsupported DTBL column type {type}."),
+                _ => throw new NotSupportedException($"Unsupported TBL column type {type}."),
             };
 
             if (size == 8)

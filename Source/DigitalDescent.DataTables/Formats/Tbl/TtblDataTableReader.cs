@@ -3,7 +3,7 @@ using DigitalDescent.DataTables.Abstractions;
 namespace DigitalDescent.DataTables.Formats.Tbl;
 
 /// <summary>
-/// DTBL file implemetnation of the <see cref="IDataTableReader"/> interface.
+/// TBL file implemetnation of the <see cref="IDataTableReader"/> interface.
 /// </summary>
 internal sealed class TtblDataTableReader : IDataTableReader
 {
@@ -24,7 +24,7 @@ internal sealed class TtblDataTableReader : IDataTableReader
                 4 => new float[table.Count],
                 20 => new ulong[table.Count],
                 130 => new string[table.Count],
-                _ => throw new NotSupportedException($"Unsupported DTBL column type {column.Type}."),
+                _ => throw new NotSupportedException($"Unsupported TBL column type {column.Type}."),
             };
             for (int row = 0; row < table.Count; row++)
             {
@@ -34,7 +34,7 @@ internal sealed class TtblDataTableReader : IDataTableReader
                     4 => table.GetFloat(row, column),
                     20 => table.GetUInt64(row, column),
                     130 => table.GetString(row, column),
-                    _ => throw new NotSupportedException($"Unsupported DTBL column type {column.Type}."),
+                    _ => throw new NotSupportedException($"Unsupported TBL column type {column.Type}."),
                 };
                 values.SetValue(value, row);
             }

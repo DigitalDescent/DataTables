@@ -6,7 +6,7 @@
 		<PackageProjectUrl>https://github.com/DigitalDescent/DataTables</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/DigitalDescent/DataTables</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
-		<PackageTags>datatable;dtbl;json;bson</PackageTags>
+		<PackageTags>datatable;tbl;json;bson</PackageTags>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>package-icon.png</PackageIcon>
 	</PropertyGroup>

@@ -13,7 +13,7 @@ The console application:
 1. Registers JSON, BSON, and TBL support with DI, plus a file-backed source.
 2. Lazily loads the bundled `Data\products.json` as `IDataTable<Product>`.
 3. Looks up a product by ID and edits its price and array values.
-4. Writes the edited table to DTBL, converts DTBL to BSON, then BSON to JSON.
+4. Writes the edited table to TBL, converts TBL to BSON, then BSON to JSON.
 5. Reloads all three outputs and verifies every record and field.
 
 Readers and writers are selected from the input and output file extensions; no concrete format implementation is referenced. The model demonstrates a renamed column and a fixed-length field array.
